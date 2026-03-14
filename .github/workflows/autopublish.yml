@@ -2,8 +2,8 @@ name: GoAI Autopublisher
 
 on:
   schedule:
-    # כל יומיים בשעה 09:00 (UTC+2 = 07:00 UTC)
-    - cron: "0 7 */2 * *"
+    # כל יומיים בשעה 10:15 ישראל (UTC+2 = 08:15 UTC)
+    - cron: "15 8 */2 * *"
   workflow_dispatch:
     # אפשר הרצה ידנית דרך GitHub UI
 
