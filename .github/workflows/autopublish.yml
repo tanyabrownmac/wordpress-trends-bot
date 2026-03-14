@@ -1,0 +1,43 @@
+name: GoAI Autopublisher
+
+on:
+  schedule:
+    # כל יומיים בשעה 09:00 (UTC+2 = 07:00 UTC)
+    - cron: "0 7 */2 * *"
+  workflow_dispatch:
+    # אפשר הרצה ידנית דרך GitHub UI
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run autopublisher
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_POST_STATUS: ${{ secrets.WP_POST_STATUS }}
+        run: python main.py
+
+      - name: Commit updated keyword tracker
+        run: |
+          git config user.name "GoAI Bot"
+          git config user.email "bot@goai.co.il"
+          git add data/used_keywords.json logs/
+          git diff --staged --quiet || git commit -m "chore: עדכון מעקב מילות מפתח [skip ci]"
+          git push
