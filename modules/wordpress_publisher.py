@@ -157,6 +157,82 @@ def _upload_featured_image(title: str, keyword: str, slug: str) -> int | None:
         return None
 
 
+# --- שיפור 2: מיפוי קטגוריות לפי נושא ---
+CATEGORY_MAP = {
+    "בריאות ורפואה": ["בריאות", "תרופה", "רופא", "כאב", "מחלה", "כושר", "תזונה", "שינה", "נפש", "רפואה"],
+    "משפחה וקשרים":  ["משפחה", "נכד", "ילד", "קשר", "תקשורת", "זום", "וידאו", "שיחה", "בדידות"],
+    "פנאי ותחביבים": ["פנאי", "תחביב", "בישול", "מתכון", "נסיע", "טיול", "ספר", "מוזיקה", "גינה", "יצירה", "סרט", "צילום"],
+    "כלים ויעילות":  ["כתיבה", "ארגון", "מכתב", "רכישה", "קניה", "תרגום", "זיכרון", "תמונ", "מסמך"],
+}
+DEFAULT_CATEGORY = "בינה מלאכותית לגיל השלישי"
+
+
+def _classify_category(keyword: str) -> str:
+    """מסווג keyword לקטגוריה לפי מילות מפתח."""
+    kw_lower = keyword.lower()
+    for category, patterns in CATEGORY_MAP.items():
+        if any(p in kw_lower for p in patterns):
+            return category
+    return DEFAULT_CATEGORY
+
+
+def _get_or_create_category(name: str) -> int | None:
+    """מחזיר ID של קטגוריה, יוצר אם לא קיימת."""
+    headers = _get_auth_header()
+    resp = requests.get(
+        f"{WP_URL}/wp-json/wp/v2/categories",
+        params={"search": name, "per_page": 5},
+        headers=headers, timeout=15
+    )
+    existing = resp.json() if resp.ok else []
+    match = next((c for c in existing if c["name"] == name), None)
+    if match:
+        return match["id"]
+
+    create = requests.post(
+        f"{WP_URL}/wp-json/wp/v2/categories",
+        json={"name": name}, headers=headers, timeout=15
+    )
+    if create.ok:
+        cat_id = create.json()["id"]
+        logger.info(f"קטגוריה חדשה נוצרה: '{name}' (ID: {cat_id})")
+        return cat_id
+
+    logger.warning(f"לא הצלחתי ליצור קטגוריה: {name}")
+    return None
+
+
+# --- שיפור 5: קישורים פנימיים דינמיים ---
+def get_related_posts(keyword: str, limit: int = 4) -> list[dict]:
+    """
+    שולף פוסטים קיימים באתר שדומים ל-keyword.
+    מחזיר רשימת dict עם title + link.
+    """
+    headers = _get_auth_header()
+    related = []
+
+    # חפש לפי מילות המפתח העיקריות
+    search_terms = [w for w in keyword.split() if len(w) > 2][:3]
+
+    for term in search_terms:
+        resp = requests.get(
+            f"{WP_URL}/wp-json/wp/v2/posts",
+            params={"search": term, "per_page": 5, "status": "publish", "_fields": "id,title,link"},
+            headers=headers, timeout=15
+        )
+        if not resp.ok:
+            continue
+        for post in resp.json():
+            entry = {"title": post["title"]["rendered"], "link": post["link"]}
+            if entry not in related:
+                related.append(entry)
+        if len(related) >= limit:
+            break
+
+    logger.info(f"נמצאו {len(related)} פוסטים קשורים לקישורים פנימיים")
+    return related[:limit]
+
+
 def _set_rankmath_focus_keyword(post_id: int, keyword: str, meta_desc: str):
     """מגדיר Focus Keyword ב-RankMath דרך post meta."""
     headers = _get_auth_header()
@@ -185,6 +261,11 @@ def publish_post(article: dict) -> dict:
     slug = article.get("slug", "")
     meta_desc = article.get("meta_description", "")
 
+    # קטגוריה אוטומטית לפי נושא
+    category_name = _classify_category(keyword)
+    category_id = _get_or_create_category(category_name)
+    logger.info(f"קטגוריה: '{category_name}'")
+
     # העלה תמונה ממותגת
     media_id = _upload_featured_image(article["title"], keyword, slug)
 
@@ -197,6 +278,7 @@ def publish_post(article: dict) -> dict:
         "slug": slug,
         "excerpt": meta_desc,
         "tags": tag_ids,
+        "categories": [category_id] if category_id else [],
         "meta": {
             # RankMath SEO
             "rank_math_focus_keyword": keyword,

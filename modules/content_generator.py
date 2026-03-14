@@ -5,11 +5,10 @@ from config import ANTHROPIC_API_KEY, CLAUDE_MODEL, CTA_TEXT
 
 logger = logging.getLogger(__name__)
 
-# קישורים פנימיים קבועים לשימוש במאמרים
-INTERNAL_LINKS = [
+# קישורים קבועים שתמיד נכללים
+FIXED_LINKS = [
     ("הקורס המלא לגיל השלישי", "https://goai.co.il/course"),
     ("מדריכים נוספים לבינה מלאכותית", "https://goai.co.il/blog"),
-    ("אודות GoAI", "https://goai.co.il/about"),
 ]
 
 
@@ -60,15 +59,21 @@ def _safe_parse_json(raw: str) -> dict:
     }
 
 
-def generate_article(keyword: str) -> dict:
+def generate_article(keyword: str, related_posts: list[dict] = None) -> dict:
     """
     מייצר מאמר SEO מלא בעברית מותאם לגיל השלישי.
+    related_posts: רשימת dict עם title+link של פוסטים קיימים לקישור פנימי.
     מחזיר dict עם: title, content_html, meta_description, tags, slug, focus_keyword
     """
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
+    # בנה רשימת קישורים: קישורים דינמיים קודם, אחר כך קבועים
+    dynamic_links = [
+        (p["title"], p["link"]) for p in (related_posts or [])[:3]
+    ]
+    all_links = dynamic_links + FIXED_LINKS
     internal_link_text = "\n".join(
-        f'- <a href="{url}">{text}</a>' for text, url in INTERNAL_LINKS[:2]
+        f'- <a href="{url}">{title}</a>' for title, url in all_links[:4]
     )
 
     system_prompt = """אתה כותב תוכן מקצועי לאתר GoAI.co.il המתמחה בבינה מלאכותית לגיל השלישי.

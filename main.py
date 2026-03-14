@@ -11,7 +11,7 @@ from datetime import datetime
 from config import LOG_FILE
 from modules.keyword_discovery import pick_keyword
 from modules.content_generator import generate_article
-from modules.wordpress_publisher import publish_post
+from modules.wordpress_publisher import publish_post, get_related_posts
 from modules.keyword_tracker import mark_keyword_used
 
 
@@ -39,16 +39,20 @@ def main():
         keyword = pick_keyword()
         logger.info(f"נבחרה מילת מפתח: '{keyword}'")
 
-        # שלב 2: צור תוכן
-        logger.info("שלב 2: יצירת מאמר עם Claude...")
-        article = generate_article(keyword)
+        # שלב 2: שלוף פוסטים קשורים לקישורים פנימיים
+        logger.info("שלב 2: איתור פוסטים קשורים לקישורים פנימיים...")
+        related = get_related_posts(keyword)
+
+        # שלב 3: צור תוכן
+        logger.info("שלב 3: יצירת מאמר עם Claude...")
+        article = generate_article(keyword, related_posts=related)
         logger.info(f"מאמר נוצר: '{article['title']}'")
 
-        # שלב 3: העלה ל-WordPress
-        logger.info("שלב 3: העלאה ל-WordPress...")
+        # שלב 4: העלה ל-WordPress
+        logger.info("שלב 4: העלאה ל-WordPress...")
         result = publish_post(article)
 
-        # שלב 4: סמן מילת מפתח כנוצלת
+        # שלב 5: סמן מילת מפתח כנוצלת
         mark_keyword_used(keyword)
 
         logger.info("=" * 60)
