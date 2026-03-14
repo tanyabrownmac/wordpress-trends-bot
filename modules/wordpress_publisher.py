@@ -75,10 +75,11 @@ def _fetch_pexels_photo(slug: str) -> bytes | None:
 
 def _build_featured_image(title: str, keyword: str, slug: str) -> bytes:
     """
-    מוריד צילום מ-Pexels ומוסיף overlay מקצועי עם כותרת ומיתוג GoAI.
+    מוריד צילום מ-Pexels ומוסיף פס מיתוג GoAI בתחתית בלבד.
     Fallback לרקע כחול אם Pexels נכשל.
     """
     W, H = 1200, 628
+    BAR_H = 48
 
     # --- נסה להוריד תמונה מ-Pexels ---
     photo_bytes = _fetch_pexels_photo(slug)
@@ -86,62 +87,29 @@ def _build_featured_image(title: str, keyword: str, slug: str) -> bytes:
         base_img = Image.open(io.BytesIO(photo_bytes)).convert("RGB")
         base_img = base_img.resize((W, H), Image.LANCZOS)
     else:
-        # fallback: גרדיאנט כחול
         base_img = Image.new("RGB", (W, H))
         draw_bg = ImageDraw.Draw(base_img)
         for y in range(H):
             t = y / H
             draw_bg.line([(0, y), (W, y)], fill=(int(15 + t*20), int(40 + t*35), int(100 + t*50)))
 
-    # --- overlay כהה בתחתית (גרדיאנט שקיפות) ---
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw_ov = ImageDraw.Draw(overlay)
-    overlay_start = H // 3
-    for y in range(overlay_start, H):
-        alpha = int(210 * (y - overlay_start) / (H - overlay_start))
-        draw_ov.line([(0, y), (W, y)], fill=(0, 0, 0, alpha))
-    base_img = Image.alpha_composite(base_img.convert("RGBA"), overlay).convert("RGB")
-
-    # --- פס מיתוג כחול GoAI בתחתית ---
+    # --- פס כחול GoAI בתחתית ---
     draw = ImageDraw.Draw(base_img)
-    draw.rectangle([(0, H - 52), (W, H)], fill=(0, 91, 187))
+    draw.rectangle([(0, H - BAR_H), (W, H)], fill=(0, 91, 187))
 
-    # --- פונטים ---
     try:
-        font_title = ImageFont.truetype("arialbd.ttf", 52)
-        font_tag   = ImageFont.truetype("arial.ttf", 30)
-        font_brand = ImageFont.truetype("arialbd.ttf", 28)
+        font_brand = ImageFont.truetype("arialbd.ttf", 26)
     except Exception:
         try:
-            font_title = ImageFont.truetype("arial.ttf", 52)
-            font_tag   = ImageFont.truetype("arial.ttf", 30)
-            font_brand = ImageFont.truetype("arial.ttf", 28)
+            font_brand = ImageFont.truetype("arial.ttf", 26)
         except Exception:
-            font_title = font_tag = font_brand = ImageFont.load_default()
+            font_brand = ImageFont.load_default()
 
-    # --- כותרת (עד 3 שורות, מיושרת ימין לעברית) ---
-    wrapped = textwrap.wrap(title, width=32)[:3]
-    y_text = H - 52 - 30 - len(wrapped) * 62
-    for line in wrapped:
-        bbox = draw.textbbox((0, 0), line, font=font_title)
-        tw = bbox[2] - bbox[0]
-        x = (W - tw) / 2
-        # צל עדין
-        draw.text((x + 2, y_text + 2), line, font=font_title, fill=(0, 0, 0, 160))
-        draw.text((x, y_text), line, font=font_title, fill=(255, 255, 255))
-        y_text += 62
-
-    # --- תגית keyword ---
-    tag_text = f"# {keyword}"
-    bbox = draw.textbbox((0, 0), tag_text, font=font_tag)
-    tw = bbox[2] - bbox[0]
-    draw.text(((W - tw) / 2, y_text + 8), tag_text, font=font_tag, fill=(130, 200, 255))
-
-    # --- מיתוג GoAI בפס התחתון ---
-    brand = "GoAI.co.il  |  בינה מלאכותית לגיל השלישי"
+    brand = "GoAI.co.il"
     bbox = draw.textbbox((0, 0), brand, font=font_brand)
     tw = bbox[2] - bbox[0]
-    draw.text(((W - tw) / 2, H - 40), brand, font=font_brand, fill=(255, 255, 255))
+    th = bbox[3] - bbox[1]
+    draw.text(((W - tw) / 2, H - BAR_H + (BAR_H - th) / 2), brand, font=font_brand, fill=(255, 255, 255))
 
     buf = io.BytesIO()
     base_img.save(buf, format="JPEG", quality=92)
