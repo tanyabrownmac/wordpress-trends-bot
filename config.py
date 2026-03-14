@@ -17,7 +17,7 @@ KEYWORD_COOLDOWN_DAYS = 30
 CTA_TEXT = """
 <div style="background:#f0f8ff; border-right:4px solid #0066cc; padding:20px; margin:30px 0; border-radius:8px;">
 <h3>רוצה ללמוד איך בינה מלאכותית יכולה לעזור לך בחיי היומיום?</h3>
-<p>הצטרף לקורס <strong>"בינה בחיים"</strong> - הקורס הפשוט, המעשי והמותאם במיוחד לגיל השלישי.</p>
+<p>הצטרפו לקורס <strong>"בינה בחיים"</strong> - הקורס הפשוט, המעשי והמותאם במיוחד לגיל השלישי.</p>
 <p>ללא ניסיון מוקדם, ללא מונחים מסובכים - רק כלים שעובדים.</p>
 <p><a href="https://goai.co.il/course" style="background:#0066cc; color:white; padding:12px 24px; text-decoration:none; border-radius:6px; display:inline-block; margin-top:10px;">לפרטים על הקורס &gt;&gt;</a></p>
 </div>
