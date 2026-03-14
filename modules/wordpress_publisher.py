@@ -1,7 +1,10 @@
 import base64
+import io
 import logging
+import textwrap
 import requests
-from config import WP_URL, WP_USERNAME, WP_APP_PASSWORD, WP_POST_STATUS
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from config import WP_URL, WP_USERNAME, WP_APP_PASSWORD, WP_POST_STATUS, PEXELS_API_KEY
 
 logger = logging.getLogger(__name__)
 
@@ -38,67 +41,117 @@ def _get_or_create_tags(tag_names: list) -> list:
     return tag_ids
 
 
-def _create_branded_image(title: str, keyword: str) -> bytes:
-    """יוצר תמונה ממותגת עם כותרת המאמר ועיצוב GoAI."""
-    from PIL import Image, ImageDraw, ImageFont
-    import io
-    import textwrap
+def _fetch_pexels_photo(slug: str) -> bytes | None:
+    """מוריד תמונה רלוונטית מ-Pexels לפי מילות המפתח באנגלית."""
+    # הסר מספרים ומילות עזר מה-slug לחיפוש נקי יותר
+    import re
+    search_terms = re.sub(r'\b\d+\b', '', slug).strip("-")
+    queries = [search_terms, "elderly technology", "senior smartphone"]
 
+    for query in queries:
+        try:
+            resp = requests.get(
+                "https://api.pexels.com/v1/search",
+                headers={"Authorization": PEXELS_API_KEY},
+                params={"query": query, "per_page": 5, "orientation": "landscape"},
+                timeout=15
+            )
+            if not resp.ok:
+                continue
+            photos = resp.json().get("photos", [])
+            if not photos:
+                continue
+            # בחר תמונה בגודל large2x
+            photo_url = photos[0]["src"]["large2x"]
+            img_resp = requests.get(photo_url, timeout=20)
+            if img_resp.ok and len(img_resp.content) > 10000:
+                logger.info(f"תמונת Pexels הורדה: {photo_url}")
+                return img_resp.content
+        except Exception as e:
+            logger.warning(f"Pexels query '{query}' נכשל: {e}")
+
+    return None
+
+
+def _build_featured_image(title: str, keyword: str, slug: str) -> bytes:
+    """
+    מוריד צילום מ-Pexels ומוסיף overlay מקצועי עם כותרת ומיתוג GoAI.
+    Fallback לרקע כחול אם Pexels נכשל.
+    """
     W, H = 1200, 628
-    img = Image.new("RGB", (W, H))
-    draw = ImageDraw.Draw(img)
 
-    # רקע גרדיאנט כחול-כהה
-    for y in range(H):
-        ratio = y / H
-        r = int(10 + ratio * 20)
-        g = int(30 + ratio * 40)
-        b = int(80 + ratio * 60)
-        draw.line([(0, y), (W, y)], fill=(r, g, b))
+    # --- נסה להוריד תמונה מ-Pexels ---
+    photo_bytes = _fetch_pexels_photo(slug)
+    if photo_bytes:
+        base_img = Image.open(io.BytesIO(photo_bytes)).convert("RGB")
+        base_img = base_img.resize((W, H), Image.LANCZOS)
+    else:
+        # fallback: גרדיאנט כחול
+        base_img = Image.new("RGB", (W, H))
+        draw_bg = ImageDraw.Draw(base_img)
+        for y in range(H):
+            t = y / H
+            draw_bg.line([(0, y), (W, y)], fill=(int(15 + t*20), int(40 + t*35), int(100 + t*50)))
 
-    # פס כחול בהיר בתחתית
-    draw.rectangle([(0, H - 80), (W, H)], fill=(0, 100, 200))
+    # --- overlay כהה בתחתית (גרדיאנט שקיפות) ---
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_ov = ImageDraw.Draw(overlay)
+    overlay_start = H // 3
+    for y in range(overlay_start, H):
+        alpha = int(210 * (y - overlay_start) / (H - overlay_start))
+        draw_ov.line([(0, y), (W, y)], fill=(0, 0, 0, alpha))
+    base_img = Image.alpha_composite(base_img.convert("RGBA"), overlay).convert("RGB")
 
-    # טקסט GoAI
+    # --- פס מיתוג כחול GoAI בתחתית ---
+    draw = ImageDraw.Draw(base_img)
+    draw.rectangle([(0, H - 52), (W, H)], fill=(0, 91, 187))
+
+    # --- פונטים ---
     try:
-        font_large = ImageFont.truetype("arial.ttf", 56)
-        font_small = ImageFont.truetype("arial.ttf", 32)
-        font_brand = ImageFont.truetype("arialbold.ttf", 40)
+        font_title = ImageFont.truetype("arialbd.ttf", 52)
+        font_tag   = ImageFont.truetype("arial.ttf", 30)
+        font_brand = ImageFont.truetype("arialbd.ttf", 28)
     except Exception:
-        font_large = ImageFont.load_default()
-        font_small = font_large
-        font_brand = font_large
+        try:
+            font_title = ImageFont.truetype("arial.ttf", 52)
+            font_tag   = ImageFont.truetype("arial.ttf", 30)
+            font_brand = ImageFont.truetype("arial.ttf", 28)
+        except Exception:
+            font_title = font_tag = font_brand = ImageFont.load_default()
 
-    # כותרת - עטיפת טקסט
-    wrapped = textwrap.wrap(title, width=35)
-    y_start = 120
-    for line in wrapped[:3]:
-        bbox = draw.textbbox((0, 0), line, font=font_large)
-        w = bbox[2] - bbox[0]
-        draw.text(((W - w) / 2, y_start), line, font=font_large, fill=(255, 255, 255))
-        y_start += 70
+    # --- כותרת (עד 3 שורות, מיושרת ימין לעברית) ---
+    wrapped = textwrap.wrap(title, width=32)[:3]
+    y_text = H - 52 - 30 - len(wrapped) * 62
+    for line in wrapped:
+        bbox = draw.textbbox((0, 0), line, font=font_title)
+        tw = bbox[2] - bbox[0]
+        x = (W - tw) / 2
+        # צל עדין
+        draw.text((x + 2, y_text + 2), line, font=font_title, fill=(0, 0, 0, 160))
+        draw.text((x, y_text), line, font=font_title, fill=(255, 255, 255))
+        y_text += 62
 
-    # מילת מפתח
-    kw_text = f"#{keyword}"
-    bbox = draw.textbbox((0, 0), kw_text, font=font_small)
-    w = bbox[2] - bbox[0]
-    draw.text(((W - w) / 2, y_start + 20), kw_text, font=font_small, fill=(150, 210, 255))
+    # --- תגית keyword ---
+    tag_text = f"# {keyword}"
+    bbox = draw.textbbox((0, 0), tag_text, font=font_tag)
+    tw = bbox[2] - bbox[0]
+    draw.text(((W - tw) / 2, y_text + 8), tag_text, font=font_tag, fill=(130, 200, 255))
 
-    # לוגו GoAI בפס התחתון
-    brand = "GoAI.co.il - בינה מלאכותית לגיל השלישי"
+    # --- מיתוג GoAI בפס התחתון ---
+    brand = "GoAI.co.il  |  בינה מלאכותית לגיל השלישי"
     bbox = draw.textbbox((0, 0), brand, font=font_brand)
-    w = bbox[2] - bbox[0]
-    draw.text(((W - w) / 2, H - 60), brand, font=font_brand, fill=(255, 255, 255))
+    tw = bbox[2] - bbox[0]
+    draw.text(((W - tw) / 2, H - 40), brand, font=font_brand, fill=(255, 255, 255))
 
     buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=90)
+    base_img.save(buf, format="JPEG", quality=92)
     return buf.getvalue()
 
 
 def _upload_featured_image(title: str, keyword: str, slug: str) -> int | None:
-    """יוצר תמונה ממותגת ומעלה ל-WordPress. מחזיר attachment ID."""
+    """בונה תמונה ומעלה ל-WordPress. מחזיר attachment ID."""
     try:
-        img_bytes = _create_branded_image(title, keyword)
+        img_bytes = _build_featured_image(title, keyword, slug)
         filename = f"{slug}.jpg"
 
         auth = base64.b64encode(f"{WP_USERNAME}:{WP_APP_PASSWORD}".encode()).decode()

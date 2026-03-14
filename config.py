@@ -23,5 +23,7 @@ CTA_TEXT = """
 </div>
 """
 
+PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
+
 DATA_FILE = "data/used_keywords.json"
 LOG_FILE = "logs/autopublisher.log"
