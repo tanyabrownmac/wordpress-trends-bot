@@ -149,9 +149,10 @@ def generate_article(keyword: str) -> dict:
 
     article = _safe_parse_json(raw)
 
-    # ודא שדות חובה
-    article.setdefault("focus_keyword", keyword)
-    article.setdefault("slug", keyword.lower().replace(" ", "-").replace("'", ""))
+    # כתוב מעל כל מה שClaude החזיר - keyword תמיד מהקלט המקורי
+    article["focus_keyword"] = keyword
+    if not article.get("slug"):
+        article["slug"] = keyword.lower().replace(" ", "-").replace("'", "")
 
     # הוסף CTA לסוף
     article["content_html"] = article["content_html"] + "\n" + CTA_TEXT
