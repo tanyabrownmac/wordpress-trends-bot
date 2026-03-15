@@ -24,6 +24,7 @@ CTA_TEXT = """
 """
 
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
+INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
 
 DATA_FILE = "data/used_keywords.json"
 LOG_FILE = "logs/autopublisher.log"

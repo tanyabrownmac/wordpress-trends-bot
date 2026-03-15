@@ -34,6 +34,7 @@ jobs:
           WP_POST_STATUS: ${{ secrets.WP_POST_STATUS }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: python main.py
 
       - name: Commit updated keyword tracker

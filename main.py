@@ -13,6 +13,7 @@ from modules.keyword_discovery import pick_keyword
 from modules.content_generator import generate_article
 from modules.wordpress_publisher import publish_post, get_related_posts
 from modules.keyword_tracker import mark_keyword_used
+from modules.indexer import notify_search_engines
 
 
 def setup_logging():
@@ -54,6 +55,10 @@ def main():
 
         # שלב 5: סמן מילת מפתח כנוצלת
         mark_keyword_used(keyword)
+
+        # שלב 6: הודע למנועי חיפוש
+        logger.info("שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...")
+        notify_search_engines(result["link"])
 
         logger.info("=" * 60)
         logger.info("SUCCESS - הפרסום הצליח!")
