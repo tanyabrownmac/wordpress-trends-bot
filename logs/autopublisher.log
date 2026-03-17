@@ -52,3 +52,40 @@
 2026-03-15 08:26:51,807 [INFO] main: קישור:     https://www.goai.co.il/ai-leisure-third-age-seniors/
 2026-03-15 08:26:51,807 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001243&action=edit
 2026-03-15 08:26:51,808 [INFO] main: ============================================================
+2026-03-17 08:30:20,491 [INFO] main: ============================================================
+2026-03-17 08:30:20,492 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-17 08:30
+2026-03-17 08:30:20,492 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-17 08:30:21,124 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-17 08:30:22,503 [INFO] modules.keyword_discovery: Google Trends מצא 1 נושאים רלוונטיים
+2026-03-17 08:30:22,503 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'קלוד בינה מלאכותית' (מקור: Trends)
+2026-03-17 08:30:22,503 [INFO] main: נבחרה מילת מפתח: 'קלוד בינה מלאכותית'
+2026-03-17 08:30:22,503 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-03-17 08:30:24,602 [INFO] modules.wordpress_publisher: נמצאו 4 פוסטים קשורים לקישורים פנימיים
+2026-03-17 08:30:24,603 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-03-17 08:30:24,639 [INFO] modules.content_generator: מייצר מאמר עבור: 'קלוד בינה מלאכותית'
+2026-03-17 08:31:57,972 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-17 08:31:57,995 [INFO] modules.content_generator: מאמר נוצר: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60'
+2026-03-17 08:31:57,995 [INFO] main: מאמר נוצר: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60'
+2026-03-17 08:31:57,995 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-03-17 08:32:02,054 [INFO] modules.wordpress_publisher: קטגוריה חדשה נוצרה: 'בינה מלאכותית לגיל השלישי' (ID: 393)
+2026-03-17 08:32:02,056 [INFO] modules.wordpress_publisher: קטגוריה: 'בינה מלאכותית לגיל השלישי'
+2026-03-17 08:32:02,492 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/16461434/pexels-photo-16461434.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-17 08:32:05,823 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001245
+2026-03-17 08:32:14,156 [INFO] modules.wordpress_publisher: מעלה פוסט: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60' (status: publish)
+2026-03-17 08:32:27,415 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'קלוד בינה מלאכותית'
+2026-03-17 08:32:27,416 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001246, קישור: https://www.goai.co.il/claude-ai-for-seniors/
+2026-03-17 08:32:27,418 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-03-17 08:32:27,419 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/claude-ai-for-seniors/
+2026-03-17 08:32:27,518 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/claude-ai-for-seniors/
+2026-03-17 08:32:27,633 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/claude-ai-for-seniors/
+2026-03-17 08:32:28,351 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-03-17 08:32:28,493 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-03-17 08:32:28,494 [INFO] main: ============================================================
+2026-03-17 08:32:28,494 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-17 08:32:28,494 [INFO] main: כותרת:    קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60
+2026-03-17 08:32:28,494 [INFO] main: מילת מפתח: קלוד בינה מלאכותית
+2026-03-17 08:32:28,494 [INFO] main: Post ID:   682820001246
+2026-03-17 08:32:28,494 [INFO] main: Status:    publish
+2026-03-17 08:32:28,494 [INFO] main: קישור:     https://www.goai.co.il/claude-ai-for-seniors/
+2026-03-17 08:32:28,494 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001246&action=edit
+2026-03-17 08:32:28,494 [INFO] main: ============================================================
