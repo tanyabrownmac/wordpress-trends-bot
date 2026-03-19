@@ -89,3 +89,39 @@
 2026-03-17 08:32:28,494 [INFO] main: קישור:     https://www.goai.co.il/claude-ai-for-seniors/
 2026-03-17 08:32:28,494 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001246&action=edit
 2026-03-17 08:32:28,494 [INFO] main: ============================================================
+2026-03-19 08:26:32,252 [INFO] main: ============================================================
+2026-03-19 08:26:32,252 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-19 08:26
+2026-03-19 08:26:32,252 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-19 08:26:33,237 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-19 08:26:35,578 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-19 08:26:35,579 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לזיכרון' (מקור: fallback)
+2026-03-19 08:26:35,579 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לזיכרון'
+2026-03-19 08:26:35,579 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-03-19 08:26:37,242 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
+2026-03-19 08:26:37,243 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-03-19 08:26:37,280 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לזיכרון'
+2026-03-19 08:28:20,057 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-19 08:28:20,081 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות'
+2026-03-19 08:28:20,081 [INFO] main: מאמר נוצר: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות'
+2026-03-19 08:28:20,081 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-03-19 08:28:20,610 [INFO] modules.wordpress_publisher: קטגוריה: 'כלים ויעילות'
+2026-03-19 08:28:21,009 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/17483868/pexels-photo-17483868.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-19 08:28:23,678 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001285
+2026-03-19 08:28:29,742 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות' (status: publish)
+2026-03-19 08:28:48,033 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לזיכרון'
+2026-03-19 08:28:48,034 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001286, קישור: https://www.goai.co.il/ai-for-memory-seniors/
+2026-03-19 08:28:48,036 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-03-19 08:28:48,036 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-for-memory-seniors/
+2026-03-19 08:28:48,450 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-for-memory-seniors/
+2026-03-19 08:28:48,869 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-for-memory-seniors/
+2026-03-19 08:28:49,683 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-03-19 08:28:49,902 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-03-19 08:28:49,903 [INFO] main: ============================================================
+2026-03-19 08:28:49,903 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-19 08:28:49,904 [INFO] main: כותרת:    בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות
+2026-03-19 08:28:49,904 [INFO] main: מילת מפתח: בינה מלאכותית לזיכרון
+2026-03-19 08:28:49,904 [INFO] main: Post ID:   682820001286
+2026-03-19 08:28:49,904 [INFO] main: Status:    publish
+2026-03-19 08:28:49,904 [INFO] main: קישור:     https://www.goai.co.il/ai-for-memory-seniors/
+2026-03-19 08:28:49,904 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001286&action=edit
+2026-03-19 08:28:49,904 [INFO] main: ============================================================
