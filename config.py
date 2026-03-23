@@ -19,11 +19,12 @@ CTA_TEXT = """
 <h3>רוצה ללמוד איך בינה מלאכותית יכולה לעזור לך בחיי היומיום?</h3>
 <p>הצטרפו לקורס <strong>"בינה בחיים"</strong> - הקורס הפשוט, המעשי והמותאם במיוחד לגיל השלישי.</p>
 <p>ללא ניסיון מוקדם, ללא מונחים מסובכים - רק כלים שעובדים.</p>
-<p><a href="https://goai.co.il/course" style="background:#0066cc; color:white; padding:12px 24px; text-decoration:none; border-radius:6px; display:inline-block; margin-top:10px;">לפרטים על הקורס &gt;&gt;</a></p>
+<p><a href="https://goai.co.il/bina4life.html" target="_blank" style="background:#0066cc; color:white; padding:12px 24px; text-decoration:none; border-radius:6px; display:inline-block; margin-top:10px;">לפרטים על הקורס &gt;&gt;</a></p>
 </div>
 """
 
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
+UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "")
 INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
 
 DATA_FILE = "data/used_keywords.json"

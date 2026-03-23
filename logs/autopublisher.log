@@ -21,180 +21,215 @@
 2026-03-14 19:16:28,880 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001180
 2026-03-14 19:16:28,880 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001180&action=edit
 2026-03-14 19:16:28,880 [INFO] main: ============================================================
-2026-03-15 08:24:23,116 [INFO] main: ============================================================
-2026-03-15 08:24:23,116 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-15 08:24
-2026-03-15 08:24:23,116 [INFO] main: שלב 1: גילוי מילת מפתח...
-2026-03-15 08:24:24,011 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
-2026-03-15 08:24:25,949 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
-2026-03-15 08:24:25,950 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לפנאי גיל שלישי' (מקור: fallback)
-2026-03-15 08:24:25,950 [INFO] main: נבחרה מילת מפתח: 'AI לפנאי גיל שלישי'
-2026-03-15 08:24:25,950 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
-2026-03-15 08:24:30,172 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
-2026-03-15 08:24:30,173 [INFO] main: שלב 3: יצירת מאמר עם Claude...
-2026-03-15 08:24:30,211 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לפנאי גיל שלישי'
-2026-03-15 08:26:12,460 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
-2026-03-15 08:26:12,482 [INFO] modules.content_generator: מאמר נוצר: 'AI לפנאי גיל שלישי: 8 דרכים מהנות שיהפכו כל יום לחוויה חדשה'
-2026-03-15 08:26:12,482 [INFO] main: מאמר נוצר: 'AI לפנאי גיל שלישי: 8 דרכים מהנות שיהפכו כל יום לחוויה חדשה'
-2026-03-15 08:26:12,482 [INFO] main: שלב 4: העלאה ל-WordPress...
-2026-03-15 08:26:15,584 [INFO] modules.wordpress_publisher: קטגוריה חדשה נוצרה: 'פנאי ותחביבים' (ID: 391)
-2026-03-15 08:26:15,586 [INFO] modules.wordpress_publisher: קטגוריה: 'פנאי ותחביבים'
-2026-03-15 08:26:16,535 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/16461434/pexels-photo-16461434.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
-2026-03-15 08:26:21,458 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001242
-2026-03-15 08:26:28,328 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לפנאי גיל שלישי: 8 דרכים מהנות שיהפכו כל יום לחוויה חדשה' (status: publish)
-2026-03-15 08:26:51,804 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לפנאי גיל שלישי'
-2026-03-15 08:26:51,806 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001243, קישור: https://www.goai.co.il/ai-leisure-third-age-seniors/
-2026-03-15 08:26:51,807 [INFO] main: ============================================================
-2026-03-15 08:26:51,807 [INFO] main: SUCCESS - הפרסום הצליח!
-2026-03-15 08:26:51,807 [INFO] main: כותרת:    AI לפנאי גיל שלישי: 8 דרכים מהנות שיהפכו כל יום לחוויה חדשה
-2026-03-15 08:26:51,807 [INFO] main: מילת מפתח: AI לפנאי גיל שלישי
-2026-03-15 08:26:51,807 [INFO] main: Post ID:   682820001243
-2026-03-15 08:26:51,807 [INFO] main: Status:    publish
-2026-03-15 08:26:51,807 [INFO] main: קישור:     https://www.goai.co.il/ai-leisure-third-age-seniors/
-2026-03-15 08:26:51,807 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001243&action=edit
-2026-03-15 08:26:51,808 [INFO] main: ============================================================
-2026-03-17 08:30:20,491 [INFO] main: ============================================================
-2026-03-17 08:30:20,492 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-17 08:30
-2026-03-17 08:30:20,492 [INFO] main: שלב 1: גילוי מילת מפתח...
-2026-03-17 08:30:21,124 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
-2026-03-17 08:30:22,503 [INFO] modules.keyword_discovery: Google Trends מצא 1 נושאים רלוונטיים
-2026-03-17 08:30:22,503 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'קלוד בינה מלאכותית' (מקור: Trends)
-2026-03-17 08:30:22,503 [INFO] main: נבחרה מילת מפתח: 'קלוד בינה מלאכותית'
-2026-03-17 08:30:22,503 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
-2026-03-17 08:30:24,602 [INFO] modules.wordpress_publisher: נמצאו 4 פוסטים קשורים לקישורים פנימיים
-2026-03-17 08:30:24,603 [INFO] main: שלב 3: יצירת מאמר עם Claude...
-2026-03-17 08:30:24,639 [INFO] modules.content_generator: מייצר מאמר עבור: 'קלוד בינה מלאכותית'
-2026-03-17 08:31:57,972 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
-2026-03-17 08:31:57,995 [INFO] modules.content_generator: מאמר נוצר: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60'
-2026-03-17 08:31:57,995 [INFO] main: מאמר נוצר: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60'
-2026-03-17 08:31:57,995 [INFO] main: שלב 4: העלאה ל-WordPress...
-2026-03-17 08:32:02,054 [INFO] modules.wordpress_publisher: קטגוריה חדשה נוצרה: 'בינה מלאכותית לגיל השלישי' (ID: 393)
-2026-03-17 08:32:02,056 [INFO] modules.wordpress_publisher: קטגוריה: 'בינה מלאכותית לגיל השלישי'
-2026-03-17 08:32:02,492 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/16461434/pexels-photo-16461434.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
-2026-03-17 08:32:05,823 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001245
-2026-03-17 08:32:14,156 [INFO] modules.wordpress_publisher: מעלה פוסט: 'קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60' (status: publish)
-2026-03-17 08:32:27,415 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'קלוד בינה מלאכותית'
-2026-03-17 08:32:27,416 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001246, קישור: https://www.goai.co.il/claude-ai-for-seniors/
-2026-03-17 08:32:27,418 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
-2026-03-17 08:32:27,419 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/claude-ai-for-seniors/
-2026-03-17 08:32:27,518 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/claude-ai-for-seniors/
-2026-03-17 08:32:27,633 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/claude-ai-for-seniors/
-2026-03-17 08:32:28,351 [WARNING] modules.indexer: IndexNow yandex.com: 422
-2026-03-17 08:32:28,493 [WARNING] modules.indexer: Google sitemap ping: 404
-2026-03-17 08:32:28,494 [INFO] main: ============================================================
-2026-03-17 08:32:28,494 [INFO] main: SUCCESS - הפרסום הצליח!
-2026-03-17 08:32:28,494 [INFO] main: כותרת:    קלוד בינה מלאכותית: 7 דרכים שיכולות לשנות את חייכם לאחר גיל 60
-2026-03-17 08:32:28,494 [INFO] main: מילת מפתח: קלוד בינה מלאכותית
-2026-03-17 08:32:28,494 [INFO] main: Post ID:   682820001246
-2026-03-17 08:32:28,494 [INFO] main: Status:    publish
-2026-03-17 08:32:28,494 [INFO] main: קישור:     https://www.goai.co.il/claude-ai-for-seniors/
-2026-03-17 08:32:28,494 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001246&action=edit
-2026-03-17 08:32:28,494 [INFO] main: ============================================================
-2026-03-19 08:26:32,252 [INFO] main: ============================================================
-2026-03-19 08:26:32,252 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-19 08:26
-2026-03-19 08:26:32,252 [INFO] main: שלב 1: גילוי מילת מפתח...
-2026-03-19 08:26:33,237 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
-2026-03-19 08:26:35,578 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
-2026-03-19 08:26:35,579 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לזיכרון' (מקור: fallback)
-2026-03-19 08:26:35,579 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לזיכרון'
-2026-03-19 08:26:35,579 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
-2026-03-19 08:26:37,242 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
-2026-03-19 08:26:37,243 [INFO] main: שלב 3: יצירת מאמר עם Claude...
-2026-03-19 08:26:37,280 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לזיכרון'
-2026-03-19 08:28:20,057 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
-2026-03-19 08:28:20,081 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות'
-2026-03-19 08:28:20,081 [INFO] main: מאמר נוצר: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות'
-2026-03-19 08:28:20,081 [INFO] main: שלב 4: העלאה ל-WordPress...
-2026-03-19 08:28:20,610 [INFO] modules.wordpress_publisher: קטגוריה: 'כלים ויעילות'
-2026-03-19 08:28:21,009 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/17483868/pexels-photo-17483868.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
-2026-03-19 08:28:23,678 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001285
-2026-03-19 08:28:29,742 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות' (status: publish)
-2026-03-19 08:28:48,033 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לזיכרון'
-2026-03-19 08:28:48,034 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001286, קישור: https://www.goai.co.il/ai-for-memory-seniors/
-2026-03-19 08:28:48,036 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
-2026-03-19 08:28:48,036 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-for-memory-seniors/
-2026-03-19 08:28:48,450 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-for-memory-seniors/
-2026-03-19 08:28:48,869 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-for-memory-seniors/
-2026-03-19 08:28:49,683 [WARNING] modules.indexer: IndexNow yandex.com: 422
-2026-03-19 08:28:49,902 [WARNING] modules.indexer: Google sitemap ping: 404
-2026-03-19 08:28:49,903 [INFO] main: ============================================================
-2026-03-19 08:28:49,903 [INFO] main: SUCCESS - הפרסום הצליח!
-2026-03-19 08:28:49,904 [INFO] main: כותרת:    בינה מלאכותית לזיכרון: 6 דרכים מעשיות שיעזרו לכם לזכור יותר ולדאוג פחות
-2026-03-19 08:28:49,904 [INFO] main: מילת מפתח: בינה מלאכותית לזיכרון
-2026-03-19 08:28:49,904 [INFO] main: Post ID:   682820001286
-2026-03-19 08:28:49,904 [INFO] main: Status:    publish
-2026-03-19 08:28:49,904 [INFO] main: קישור:     https://www.goai.co.il/ai-for-memory-seniors/
-2026-03-19 08:28:49,904 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001286&action=edit
-2026-03-19 08:28:49,904 [INFO] main: ============================================================
-2026-03-21 08:23:12,378 [INFO] main: ============================================================
-2026-03-21 08:23:12,378 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-21 08:23
-2026-03-21 08:23:12,378 [INFO] main: שלב 1: גילוי מילת מפתח...
-2026-03-21 08:23:13,208 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
-2026-03-21 08:23:14,986 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
-2026-03-21 08:23:14,987 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'ChatGPT לשאלות בריאות' (מקור: fallback)
-2026-03-21 08:23:14,987 [INFO] main: נבחרה מילת מפתח: 'ChatGPT לשאלות בריאות'
-2026-03-21 08:23:14,987 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
-2026-03-21 08:23:15,578 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
-2026-03-21 08:23:15,579 [INFO] main: שלב 3: יצירת מאמר עם Claude...
-2026-03-21 08:23:15,618 [INFO] modules.content_generator: מייצר מאמר עבור: 'ChatGPT לשאלות בריאות'
-2026-03-21 08:24:50,324 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
-2026-03-21 08:24:50,347 [INFO] modules.content_generator: מאמר נוצר: 'ChatGPT לשאלות בריאות: 7 דרכים שיעזרו לכם להבין את המצב הרפואי שלכם טוב יותר'
-2026-03-21 08:24:50,347 [INFO] main: מאמר נוצר: 'ChatGPT לשאלות בריאות: 7 דרכים שיעזרו לכם להבין את המצב הרפואי שלכם טוב יותר'
-2026-03-21 08:24:50,347 [INFO] main: שלב 4: העלאה ל-WordPress...
-2026-03-21 08:24:53,378 [INFO] modules.wordpress_publisher: קטגוריה חדשה נוצרה: 'בריאות ורפואה' (ID: 420)
-2026-03-21 08:24:53,381 [INFO] modules.wordpress_publisher: קטגוריה: 'בריאות ורפואה'
-2026-03-21 08:24:53,864 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/5790815/pexels-photo-5790815.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
-2026-03-21 08:24:55,823 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001529
-2026-03-21 08:25:02,423 [INFO] modules.wordpress_publisher: מעלה פוסט: 'ChatGPT לשאלות בריאות: 7 דרכים שיעזרו לכם להבין את המצב הרפואי שלכם טוב יותר' (status: publish)
-2026-03-21 08:25:12,773 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'ChatGPT לשאלות בריאות'
-2026-03-21 08:25:12,774 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001530, קישור: https://www.goai.co.il/chatgpt-health-questions-seniors/
-2026-03-21 08:25:12,776 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
-2026-03-21 08:25:12,776 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/chatgpt-health-questions-seniors/
-2026-03-21 08:25:13,442 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/chatgpt-health-questions-seniors/
-2026-03-21 08:25:13,873 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/chatgpt-health-questions-seniors/
-2026-03-21 08:25:15,280 [WARNING] modules.indexer: IndexNow yandex.com: 422
-2026-03-21 08:25:15,431 [WARNING] modules.indexer: Google sitemap ping: 404
-2026-03-21 08:25:15,432 [INFO] main: ============================================================
-2026-03-21 08:25:15,432 [INFO] main: SUCCESS - הפרסום הצליח!
-2026-03-21 08:25:15,432 [INFO] main: כותרת:    ChatGPT לשאלות בריאות: 7 דרכים שיעזרו לכם להבין את המצב הרפואי שלכם טוב יותר
-2026-03-21 08:25:15,432 [INFO] main: מילת מפתח: ChatGPT לשאלות בריאות
-2026-03-21 08:25:15,432 [INFO] main: Post ID:   682820001530
-2026-03-21 08:25:15,433 [INFO] main: Status:    publish
-2026-03-21 08:25:15,433 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-health-questions-seniors/
-2026-03-21 08:25:15,433 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001530&action=edit
-2026-03-21 08:25:15,433 [INFO] main: ============================================================
-2026-03-23 08:32:32,666 [INFO] main: ============================================================
-2026-03-23 08:32:32,666 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-23 08:32
-2026-03-23 08:32:32,666 [INFO] main: שלב 1: גילוי מילת מפתח...
-2026-03-23 08:32:33,650 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
-2026-03-23 08:32:35,309 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
-2026-03-23 08:32:35,310 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לרכישות אונליין' (מקור: fallback)
-2026-03-23 08:32:35,310 [INFO] main: נבחרה מילת מפתח: 'AI לרכישות אונליין'
-2026-03-23 08:32:35,311 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
-2026-03-23 08:32:38,826 [INFO] modules.wordpress_publisher: נמצאו 2 פוסטים קשורים לקישורים פנימיים
-2026-03-23 08:32:38,827 [INFO] main: שלב 3: יצירת מאמר עם Claude...
-2026-03-23 08:32:38,867 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לרכישות אונליין'
-2026-03-23 08:34:09,059 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
-2026-03-23 08:34:09,082 [INFO] modules.content_generator: מאמר נוצר: 'AI לרכישות אונליין: 6 דרכים חכמות לחסוך כסף ולקנות בביטחון'
-2026-03-23 08:34:09,083 [INFO] main: מאמר נוצר: 'AI לרכישות אונליין: 6 דרכים חכמות לחסוך כסף ולקנות בביטחון'
-2026-03-23 08:34:09,083 [INFO] main: שלב 4: העלאה ל-WordPress...
-2026-03-23 08:34:10,058 [INFO] modules.wordpress_publisher: קטגוריה: 'בינה מלאכותית לגיל השלישי'
-2026-03-23 08:34:10,672 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/6667801/pexels-photo-6667801.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
-2026-03-23 08:34:13,504 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001533
-2026-03-23 08:34:19,070 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לרכישות אונליין: 6 דרכים חכמות לחסוך כסף ולקנות בביטחון' (status: publish)
-2026-03-23 08:34:24,570 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לרכישות אונליין'
-2026-03-23 08:34:24,572 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001534, קישור: https://www.goai.co.il/ai-for-online-shopping-seniors/
-2026-03-23 08:34:24,573 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
-2026-03-23 08:34:24,573 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-for-online-shopping-seniors/
-2026-03-23 08:34:25,297 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-for-online-shopping-seniors/
-2026-03-23 08:34:25,888 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-for-online-shopping-seniors/
-2026-03-23 08:34:26,596 [WARNING] modules.indexer: IndexNow yandex.com: 422
-2026-03-23 08:34:26,714 [WARNING] modules.indexer: Google sitemap ping: 404
-2026-03-23 08:34:26,715 [INFO] main: ============================================================
-2026-03-23 08:34:26,715 [INFO] main: SUCCESS - הפרסום הצליח!
-2026-03-23 08:34:26,715 [INFO] main: כותרת:    AI לרכישות אונליין: 6 דרכים חכמות לחסוך כסף ולקנות בביטחון
-2026-03-23 08:34:26,715 [INFO] main: מילת מפתח: AI לרכישות אונליין
-2026-03-23 08:34:26,715 [INFO] main: Post ID:   682820001534
-2026-03-23 08:34:26,716 [INFO] main: Status:    publish
-2026-03-23 08:34:26,716 [INFO] main: קישור:     https://www.goai.co.il/ai-for-online-shopping-seniors/
-2026-03-23 08:34:26,716 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001534&action=edit
-2026-03-23 08:34:26,716 [INFO] main: ============================================================
+2026-03-14 19:34:27,486 [INFO] main: ============================================================
+2026-03-14 19:34:27,491 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 19:34
+2026-03-14 19:34:27,492 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 19:34:34,029 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 19:34:34,039 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לבריאות'
+2026-03-14 19:34:34,039 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לבריאות'
+2026-03-14 19:34:34,039 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 19:34:34,679 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לבריאות'
+2026-03-14 19:35:57,927 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 19:35:57,962 [ERROR] main: ============================================================
+2026-03-14 19:35:57,963 [ERROR] main: FAILURE - הפרסום נכשל: Expecting ',' delimiter: line 7 column 3085 (char 3485)
+Traceback (most recent call last):
+  File "G:\האחסון שלי\ClaudeCode\goai-autopublisher\main.py", line 44, in main
+    article = generate_article(keyword)
+  File "G:\האחסון שלי\ClaudeCode\goai-autopublisher\modules\content_generator.py", line 103, in generate_article
+    article = json.loads(raw)
+  File "C:\Python313\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python313\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3085 (char 3485)
+2026-03-14 19:35:57,976 [ERROR] main: ============================================================
+2026-03-14 19:36:47,224 [INFO] main: ============================================================
+2026-03-14 19:36:47,227 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 19:36
+2026-03-14 19:36:47,228 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 19:36:52,254 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 19:36:52,267 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לבריאות'
+2026-03-14 19:36:52,268 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לבריאות'
+2026-03-14 19:36:52,268 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 19:36:52,921 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לבריאות'
+2026-03-14 19:38:22,936 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 19:38:22,976 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לבריאות: 7 דרכים שיכולות לשפר את חייכם לאחר גיל 60'
+2026-03-14 19:38:22,976 [INFO] main: מאמר נוצר: 'בינה מלאכותית לבריאות: 7 דרכים שיכולות לשפר את חייכם לאחר גיל 60'
+2026-03-14 19:38:22,977 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 19:38:25,102 [WARNING] modules.wordpress_publisher: לא הצלחתי להוריד תמונה מ-Unsplash
+2026-03-14 19:38:51,891 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לבריאות: 7 דרכים שיכולות לשפר את חייכם לאחר גיל 60' (status: draft)
+2026-03-14 19:38:58,286 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לבריאות'
+2026-03-14 19:38:58,290 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001181, קישור: https://www.goai.co.il/?p=682820001181
+2026-03-14 19:38:58,320 [INFO] main: ============================================================
+2026-03-14 19:38:58,321 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 19:38:58,321 [INFO] main: כותרת:    בינה מלאכותית לבריאות: 7 דרכים שיכולות לשפר את חייכם לאחר גיל 60
+2026-03-14 19:38:58,322 [INFO] main: מילת מפתח: בינה מלאכותית לבריאות
+2026-03-14 19:38:58,323 [INFO] main: Post ID:   682820001181
+2026-03-14 19:38:58,323 [INFO] main: Status:    draft
+2026-03-14 19:38:58,324 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001181
+2026-03-14 19:38:58,324 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001181&action=edit
+2026-03-14 19:38:58,324 [INFO] main: ============================================================
+2026-03-14 20:10:18,521 [INFO] main: ============================================================
+2026-03-14 20:10:18,525 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 20:10
+2026-03-14 20:10:18,526 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 20:10:24,487 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 20:10:24,500 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לתקשורת עם משפחה'
+2026-03-14 20:10:24,501 [INFO] main: נבחרה מילת מפתח: 'AI לתקשורת עם משפחה'
+2026-03-14 20:10:24,501 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 20:10:25,134 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לתקשורת עם משפחה'
+2026-03-14 20:11:47,100 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 20:11:47,151 [INFO] modules.content_generator: מאמר נוצר: 'AI לתקשורת עם משפחה: 6 דרכים שיקרבו אתכם לילדים ולנכדים'
+2026-03-14 20:11:47,152 [INFO] main: מאמר נוצר: 'AI לתקשורת עם משפחה: 6 דרכים שיקרבו אתכם לילדים ולנכדים'
+2026-03-14 20:11:47,152 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 20:12:00,610 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001183
+2026-03-14 20:12:18,791 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לתקשורת עם משפחה: 6 דרכים שיקרבו אתכם לילדים ולנכדים' (status: draft)
+2026-03-14 20:12:23,359 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לתקשורת עם משפחה'
+2026-03-14 20:12:23,361 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001184, קישור: https://www.goai.co.il/?p=682820001184
+2026-03-14 20:12:23,378 [INFO] main: ============================================================
+2026-03-14 20:12:23,378 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 20:12:23,379 [INFO] main: כותרת:    AI לתקשורת עם משפחה: 6 דרכים שיקרבו אתכם לילדים ולנכדים
+2026-03-14 20:12:23,379 [INFO] main: מילת מפתח: AI לתקשורת עם משפחה
+2026-03-14 20:12:23,380 [INFO] main: Post ID:   682820001184
+2026-03-14 20:12:23,380 [INFO] main: Status:    draft
+2026-03-14 20:12:23,381 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001184
+2026-03-14 20:12:23,382 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001184&action=edit
+2026-03-14 20:12:23,382 [INFO] main: ============================================================
+2026-03-14 20:23:06,932 [INFO] main: ============================================================
+2026-03-14 20:23:06,939 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 20:23
+2026-03-14 20:23:06,939 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 20:23:12,081 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 20:23:12,097 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לתחביבים'
+2026-03-14 20:23:12,098 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לתחביבים'
+2026-03-14 20:23:12,098 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 20:23:12,753 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לתחביבים'
+2026-03-14 20:24:53,886 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 20:24:53,927 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לתחביבים: 7 דרכים שישנו את שעות הפנאי שלכם לתמיד'
+2026-03-14 20:24:53,928 [INFO] main: מאמר נוצר: 'בינה מלאכותית לתחביבים: 7 דרכים שישנו את שעות הפנאי שלכם לתמיד'
+2026-03-14 20:24:53,928 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 20:25:00,764 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001188
+2026-03-14 20:25:18,013 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לתחביבים: 7 דרכים שישנו את שעות הפנאי שלכם לתמיד' (status: draft)
+2026-03-14 20:25:24,505 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לתחביבים'
+2026-03-14 20:25:24,507 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001189, קישור: https://www.goai.co.il/?p=682820001189
+2026-03-14 20:25:24,526 [INFO] main: ============================================================
+2026-03-14 20:25:24,526 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 20:25:24,526 [INFO] main: כותרת:    בינה מלאכותית לתחביבים: 7 דרכים שישנו את שעות הפנאי שלכם לתמיד
+2026-03-14 20:25:24,527 [INFO] main: מילת מפתח: בינה מלאכותית לתחביבים
+2026-03-14 20:25:24,528 [INFO] main: Post ID:   682820001189
+2026-03-14 20:25:24,529 [INFO] main: Status:    draft
+2026-03-14 20:25:24,529 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001189
+2026-03-14 20:25:24,530 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001189&action=edit
+2026-03-14 20:25:24,530 [INFO] main: ============================================================
+2026-03-14 20:41:38,336 [INFO] main: ============================================================
+2026-03-14 20:41:38,341 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 20:41
+2026-03-14 20:41:38,341 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 20:41:43,328 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 20:41:43,351 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'ChatGPT לבישול ומתכונים'
+2026-03-14 20:41:43,351 [INFO] main: נבחרה מילת מפתח: 'ChatGPT לבישול ומתכונים'
+2026-03-14 20:41:43,351 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 20:41:43,960 [INFO] modules.content_generator: מייצר מאמר עבור: 'ChatGPT לבישול ומתכונים'
+2026-03-14 20:43:08,488 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 20:43:08,523 [INFO] modules.content_generator: מאמר נוצר: 'ChatGPT לבישול ומתכונים: 7 דרכים שישדרגו את המטבח שלכם'
+2026-03-14 20:43:08,524 [INFO] main: מאמר נוצר: 'ChatGPT לבישול ומתכונים: 7 דרכים שישדרגו את המטבח שלכם'
+2026-03-14 20:43:08,524 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 20:43:10,522 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/29707560/pexels-photo-29707560.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-14 20:43:21,875 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001191
+2026-03-14 20:43:37,762 [INFO] modules.wordpress_publisher: מעלה פוסט: 'ChatGPT לבישול ומתכונים: 7 דרכים שישדרגו את המטבח שלכם' (status: draft)
+2026-03-14 20:43:44,365 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'ChatGPT לבישול ומתכונים'
+2026-03-14 20:43:44,367 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001192, קישור: https://www.goai.co.il/?p=682820001192
+2026-03-14 20:43:44,381 [INFO] main: ============================================================
+2026-03-14 20:43:44,381 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 20:43:44,382 [INFO] main: כותרת:    ChatGPT לבישול ומתכונים: 7 דרכים שישדרגו את המטבח שלכם
+2026-03-14 20:43:44,383 [INFO] main: מילת מפתח: ChatGPT לבישול ומתכונים
+2026-03-14 20:43:44,383 [INFO] main: Post ID:   682820001192
+2026-03-14 20:43:44,384 [INFO] main: Status:    draft
+2026-03-14 20:43:44,384 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001192
+2026-03-14 20:43:44,384 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001192&action=edit
+2026-03-14 20:43:44,385 [INFO] main: ============================================================
+2026-03-14 20:51:18,863 [INFO] main: ============================================================
+2026-03-14 20:51:18,867 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 20:51
+2026-03-14 20:51:18,868 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 20:51:23,924 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 20:51:23,954 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לניהול תרופות'
+2026-03-14 20:51:23,955 [INFO] main: נבחרה מילת מפתח: 'AI לניהול תרופות'
+2026-03-14 20:51:23,955 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 20:51:24,588 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לניהול תרופות'
+2026-03-14 20:53:03,254 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 20:53:03,285 [INFO] modules.content_generator: מאמר נוצר: 'AI לניהול תרופות: 6 דרכים שיעזרו לכם לקחת תרופות נכון ובבטחה'
+2026-03-14 20:53:03,286 [INFO] main: מאמר נוצר: 'AI לניהול תרופות: 6 דרכים שיעזרו לכם לקחת תרופות נכון ובבטחה'
+2026-03-14 20:53:03,286 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 20:53:05,407 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/8376299/pexels-photo-8376299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-14 20:53:14,009 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001194
+2026-03-14 20:53:31,768 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לניהול תרופות: 6 דרכים שיעזרו לכם לקחת תרופות נכון ובבטחה' (status: draft)
+2026-03-14 20:53:38,655 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לניהול תרופות'
+2026-03-14 20:53:38,658 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001195, קישור: https://www.goai.co.il/?p=682820001195
+2026-03-14 20:53:38,674 [INFO] main: ============================================================
+2026-03-14 20:53:38,675 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 20:53:38,675 [INFO] main: כותרת:    AI לניהול תרופות: 6 דרכים שיעזרו לכם לקחת תרופות נכון ובבטחה
+2026-03-14 20:53:38,675 [INFO] main: מילת מפתח: AI לניהול תרופות
+2026-03-14 20:53:38,676 [INFO] main: Post ID:   682820001195
+2026-03-14 20:53:38,676 [INFO] main: Status:    draft
+2026-03-14 20:53:38,677 [INFO] main: קישור:     https://www.goai.co.il/?p=682820001195
+2026-03-14 20:53:38,677 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001195&action=edit
+2026-03-14 20:53:38,678 [INFO] main: ============================================================
+2026-03-14 21:27:35,586 [INFO] main: ============================================================
+2026-03-14 21:27:35,592 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 21:27
+2026-03-14 21:27:35,592 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 21:27:39,124 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-14 21:27:44,319 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 21:27:44,342 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לנסיעות' (מקור: fallback)
+2026-03-14 21:27:44,342 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לנסיעות'
+2026-03-14 21:27:44,343 [INFO] main: שלב 2: יצירת מאמר עם Claude...
+2026-03-14 21:27:44,958 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לנסיעות'
+2026-03-14 21:29:18,325 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 21:29:18,356 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לנסיעות: 7 דרכים שיהפכו כל טיול לחוויה מושלמת'
+2026-03-14 21:29:18,356 [INFO] main: מאמר נוצר: 'בינה מלאכותית לנסיעות: 7 דרכים שיהפכו כל טיול לחוויה מושלמת'
+2026-03-14 21:29:18,357 [INFO] main: שלב 3: העלאה ל-WordPress...
+2026-03-14 21:29:19,974 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/16461434/pexels-photo-16461434.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-14 21:29:31,592 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001198
+2026-03-14 21:29:50,572 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לנסיעות: 7 דרכים שיהפכו כל טיול לחוויה מושלמת' (status: publish)
+2026-03-14 21:30:07,463 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לנסיעות'
+2026-03-14 21:30:07,468 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001199, קישור: https://www.goai.co.il/ai-for-travel-seniors/
+2026-03-14 21:30:07,503 [INFO] main: ============================================================
+2026-03-14 21:30:07,504 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 21:30:07,504 [INFO] main: כותרת:    בינה מלאכותית לנסיעות: 7 דרכים שיהפכו כל טיול לחוויה מושלמת
+2026-03-14 21:30:07,505 [INFO] main: מילת מפתח: בינה מלאכותית לנסיעות
+2026-03-14 21:30:07,505 [INFO] main: Post ID:   682820001199
+2026-03-14 21:30:07,505 [INFO] main: Status:    publish
+2026-03-14 21:30:07,506 [INFO] main: קישור:     https://www.goai.co.il/ai-for-travel-seniors/
+2026-03-14 21:30:07,506 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001199&action=edit
+2026-03-14 21:30:07,507 [INFO] main: ============================================================
+2026-03-14 21:45:12,700 [INFO] main: ============================================================
+2026-03-14 21:45:12,703 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-14 21:45
+2026-03-14 21:45:12,704 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-14 21:45:16,328 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-14 21:45:20,924 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-14 21:45:20,949 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'ChatGPT לכתיבת מכתבים' (מקור: fallback)
+2026-03-14 21:45:20,950 [INFO] main: נבחרה מילת מפתח: 'ChatGPT לכתיבת מכתבים'
+2026-03-14 21:45:20,950 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-03-14 21:45:22,793 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
+2026-03-14 21:45:22,795 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-03-14 21:45:23,397 [INFO] modules.content_generator: מייצר מאמר עבור: 'ChatGPT לכתיבת מכתבים'
+2026-03-14 21:46:53,561 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-14 21:46:53,603 [INFO] modules.content_generator: מאמר נוצר: 'ChatGPT לכתיבת מכתבים: 7 דרכים שיהפכו כל מכתב לקל ומקצועי'
+2026-03-14 21:46:53,604 [INFO] main: מאמר נוצר: 'ChatGPT לכתיבת מכתבים: 7 דרכים שיהפכו כל מכתב לקל ומקצועי'
+2026-03-14 21:46:53,604 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-03-14 21:47:02,796 [INFO] modules.wordpress_publisher: קטגוריה חדשה נוצרה: 'כלים ויעילות' (ID: 386)
+2026-03-14 21:47:02,803 [INFO] modules.wordpress_publisher: קטגוריה: 'כלים ויעילות'
+2026-03-14 21:47:04,464 [INFO] modules.wordpress_publisher: תמונת Pexels הורדה: https://images.pexels.com/photos/51159/letter-handwriting-family-letters-written-51159.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+2026-03-14 21:47:11,522 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001201
+2026-03-14 21:47:32,493 [INFO] modules.wordpress_publisher: מעלה פוסט: 'ChatGPT לכתיבת מכתבים: 7 דרכים שיהפכו כל מכתב לקל ומקצועי' (status: publish)
+2026-03-14 21:47:52,029 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'ChatGPT לכתיבת מכתבים'
+2026-03-14 21:47:52,032 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001202, קישור: https://www.goai.co.il/chatgpt-for-writing-letters-seniors/
+2026-03-14 21:47:52,052 [INFO] main: ============================================================
+2026-03-14 21:47:52,053 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-14 21:47:52,053 [INFO] main: כותרת:    ChatGPT לכתיבת מכתבים: 7 דרכים שיהפכו כל מכתב לקל ומקצועי
+2026-03-14 21:47:52,053 [INFO] main: מילת מפתח: ChatGPT לכתיבת מכתבים
+2026-03-14 21:47:52,055 [INFO] main: Post ID:   682820001202
+2026-03-14 21:47:52,055 [INFO] main: Status:    publish
+2026-03-14 21:47:52,056 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-for-writing-letters-seniors/
+2026-03-14 21:47:52,056 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001202&action=edit
+2026-03-14 21:47:52,057 [INFO] main: ============================================================

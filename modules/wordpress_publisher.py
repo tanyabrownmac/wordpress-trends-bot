@@ -1,10 +1,9 @@
 import base64
 import io
 import logging
-import textwrap
 import requests
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from config import WP_URL, WP_USERNAME, WP_APP_PASSWORD, WP_POST_STATUS, PEXELS_API_KEY
+from PIL import Image, ImageDraw
+from config import WP_URL, WP_USERNAME, WP_APP_PASSWORD, WP_POST_STATUS, PEXELS_API_KEY, UNSPLASH_ACCESS_KEY
 
 logger = logging.getLogger(__name__)
 
@@ -41,19 +40,33 @@ def _get_or_create_tags(tag_names: list) -> list:
     return tag_ids
 
 
-def _fetch_pexels_photo(slug: str) -> bytes | None:
-    """מוריד תמונה רלוונטית מ-Pexels לפי מילות המפתח באנגלית."""
-    # הסר מספרים ומילות עזר מה-slug לחיפוש נקי יותר
+def _build_image_queries(slug: str) -> list[str]:
+    """בונה שאילתות חיפוש ממוקדות מה-slug - מסיר מונחי AI גנריים ומוסיף הקשר גיל שלישי."""
     import re
-    search_terms = re.sub(r'\b\d+\b', '', slug).strip("-")
-    queries = [search_terms, "elderly technology", "senior smartphone"]
+    GENERIC = {"ai", "chatgpt", "gpt", "claude", "gemini", "bina", "for", "the", "to", "and", "with"}
+    clean = re.sub(r'\b\d+\b', '', slug).replace("-", " ").strip()
+    topic_words = [w for w in clean.split() if w and w not in GENERIC]
+    topic = " ".join(topic_words)
+
+    queries = []
+    if topic:
+        queries.append(f"elderly {topic}")
+        queries.append(f"senior {topic}")
+    queries += ["elderly technology", "senior smartphone"]
+    return queries
+
+
+def _fetch_pexels_photo(slug: str) -> bytes | None:
+    """מוריד תמונה ספציפית לנושא מ-Pexels."""
+    import random
+    queries = _build_image_queries(slug)
 
     for query in queries:
         try:
             resp = requests.get(
                 "https://api.pexels.com/v1/search",
                 headers={"Authorization": PEXELS_API_KEY},
-                params={"query": query, "per_page": 5, "orientation": "landscape"},
+                params={"query": query, "per_page": 15, "orientation": "landscape"},
                 timeout=15
             )
             if not resp.ok:
@@ -61,11 +74,11 @@ def _fetch_pexels_photo(slug: str) -> bytes | None:
             photos = resp.json().get("photos", [])
             if not photos:
                 continue
-            # בחר תמונה בגודל large2x
-            photo_url = photos[0]["src"]["large2x"]
+            photo = random.choice(photos)
+            photo_url = photo["src"]["large2x"]
             img_resp = requests.get(photo_url, timeout=20)
             if img_resp.ok and len(img_resp.content) > 10000:
-                logger.info(f"תמונת Pexels הורדה: {photo_url}")
+                logger.info(f"Pexels: query='{query}', ID={photo['id']}")
                 return img_resp.content
         except Exception as e:
             logger.warning(f"Pexels query '{query}' נכשל: {e}")
@@ -73,16 +86,45 @@ def _fetch_pexels_photo(slug: str) -> bytes | None:
     return None
 
 
+def _fetch_unsplash_photo(slug: str) -> bytes | None:
+    """מוריד תמונה מ-Unsplash כ-fallback."""
+    if not UNSPLASH_ACCESS_KEY:
+        return None
+    import random
+    queries = _build_image_queries(slug)
+
+    for query in queries:
+        try:
+            resp = requests.get(
+                "https://api.unsplash.com/search/photos",
+                params={"query": query, "per_page": 15, "orientation": "landscape"},
+                headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
+                timeout=15
+            )
+            if not resp.ok:
+                continue
+            results = resp.json().get("results", [])
+            if not results:
+                continue
+            photo = random.choice(results)
+            photo_url = photo["urls"]["regular"]
+            img_resp = requests.get(photo_url, timeout=20)
+            if img_resp.ok and len(img_resp.content) > 10000:
+                logger.info(f"Unsplash: query='{query}', ID={photo['id']}")
+                return img_resp.content
+        except Exception as e:
+            logger.warning(f"Unsplash query '{query}' נכשל: {e}")
+
+    return None
+
+
 def _build_featured_image(title: str, keyword: str, slug: str) -> bytes:
     """
-    מוריד צילום מ-Pexels ומוסיף פס מיתוג GoAI בתחתית בלבד.
-    Fallback לרקע כחול אם Pexels נכשל.
+    מוריד צילום מ-Pexels, fallback ל-Unsplash, fallback לרקע כחול.
     """
     W, H = 1200, 628
-    BAR_H = 48
 
-    # --- נסה להוריד תמונה מ-Pexels ---
-    photo_bytes = _fetch_pexels_photo(slug)
+    photo_bytes = _fetch_pexels_photo(slug) or _fetch_unsplash_photo(slug)
     if photo_bytes:
         base_img = Image.open(io.BytesIO(photo_bytes)).convert("RGB")
         base_img = base_img.resize((W, H), Image.LANCZOS)
@@ -92,24 +134,6 @@ def _build_featured_image(title: str, keyword: str, slug: str) -> bytes:
         for y in range(H):
             t = y / H
             draw_bg.line([(0, y), (W, y)], fill=(int(15 + t*20), int(40 + t*35), int(100 + t*50)))
-
-    # --- פס כחול GoAI בתחתית ---
-    draw = ImageDraw.Draw(base_img)
-    draw.rectangle([(0, H - BAR_H), (W, H)], fill=(0, 91, 187))
-
-    try:
-        font_brand = ImageFont.truetype("arialbd.ttf", 26)
-    except Exception:
-        try:
-            font_brand = ImageFont.truetype("arial.ttf", 26)
-        except Exception:
-            font_brand = ImageFont.load_default()
-
-    brand = "GoAI.co.il"
-    bbox = draw.textbbox((0, 0), brand, font=font_brand)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    draw.text(((W - tw) / 2, H - BAR_H + (BAR_H - th) / 2), brand, font=font_brand, fill=(255, 255, 255))
 
     buf = io.BytesIO()
     base_img.save(buf, format="JPEG", quality=92)
@@ -145,7 +169,7 @@ def _upload_featured_image(title: str, keyword: str, slug: str) -> int | None:
         # עדכן alt text
         requests.post(
             f"{WP_URL}/wp-json/wp/v2/media/{media_id}",
-            json={"alt_text": keyword, "caption": keyword},
+            json={"alt_text": keyword, "caption": ""},
             headers=_get_auth_header(), timeout=15
         )
 
