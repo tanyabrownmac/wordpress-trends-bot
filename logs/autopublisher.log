@@ -233,3 +233,39 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3085 (char 
 2026-03-14 21:47:52,056 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-for-writing-letters-seniors/
 2026-03-14 21:47:52,056 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001202&action=edit
 2026-03-14 21:47:52,057 [INFO] main: ============================================================
+2026-03-25 08:30:10,004 [INFO] main: ============================================================
+2026-03-25 08:30:10,004 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-25 08:30
+2026-03-25 08:30:10,004 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-25 08:30:10,896 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-25 08:30:13,338 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-25 08:30:13,339 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'בינה מלאכותית לתרגום' (מקור: fallback)
+2026-03-25 08:30:13,339 [INFO] main: נבחרה מילת מפתח: 'בינה מלאכותית לתרגום'
+2026-03-25 08:30:13,339 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-03-25 08:30:15,330 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
+2026-03-25 08:30:15,331 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-03-25 08:30:15,367 [INFO] modules.content_generator: מייצר מאמר עבור: 'בינה מלאכותית לתרגום'
+2026-03-25 08:31:53,280 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-25 08:31:53,303 [INFO] modules.content_generator: מאמר נוצר: 'בינה מלאכותית לתרגום: 6 דרכים שיפתחו בפניכם עולם שלם בלי מחסום שפה'
+2026-03-25 08:31:53,303 [INFO] main: מאמר נוצר: 'בינה מלאכותית לתרגום: 6 דרכים שיפתחו בפניכם עולם שלם בלי מחסום שפה'
+2026-03-25 08:31:53,303 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-03-25 08:31:55,607 [INFO] modules.wordpress_publisher: קטגוריה: 'כלים ויעילות'
+2026-03-25 08:31:56,249 [INFO] modules.wordpress_publisher: Pexels: query='elderly translation seniors', ID=7330925
+2026-03-25 08:32:01,611 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001554
+2026-03-25 08:32:10,330 [INFO] modules.wordpress_publisher: מעלה פוסט: 'בינה מלאכותית לתרגום: 6 דרכים שיפתחו בפניכם עולם שלם בלי מחסום שפה' (status: publish)
+2026-03-25 08:32:19,277 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'בינה מלאכותית לתרגום'
+2026-03-25 08:32:19,279 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001555, קישור: https://www.goai.co.il/ai-translation-for-seniors/
+2026-03-25 08:32:19,281 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-03-25 08:32:19,281 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-translation-for-seniors/
+2026-03-25 08:32:19,912 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-translation-for-seniors/
+2026-03-25 08:32:20,381 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-translation-for-seniors/
+2026-03-25 08:32:21,292 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-03-25 08:32:21,563 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-03-25 08:32:21,564 [INFO] main: ============================================================
+2026-03-25 08:32:21,564 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-25 08:32:21,564 [INFO] main: כותרת:    בינה מלאכותית לתרגום: 6 דרכים שיפתחו בפניכם עולם שלם בלי מחסום שפה
+2026-03-25 08:32:21,564 [INFO] main: מילת מפתח: בינה מלאכותית לתרגום
+2026-03-25 08:32:21,564 [INFO] main: Post ID:   682820001555
+2026-03-25 08:32:21,564 [INFO] main: Status:    publish
+2026-03-25 08:32:21,564 [INFO] main: קישור:     https://www.goai.co.il/ai-translation-for-seniors/
+2026-03-25 08:32:21,564 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001555&action=edit
+2026-03-25 08:32:21,564 [INFO] main: ============================================================
