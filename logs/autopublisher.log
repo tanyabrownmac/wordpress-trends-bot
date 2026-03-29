@@ -306,3 +306,39 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3085 (char 
 2026-03-27 08:32:07,778 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-help-with-grandchildren/
 2026-03-27 08:32:07,778 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001558&action=edit
 2026-03-27 08:32:07,778 [INFO] main: ============================================================
+2026-03-29 08:25:13,161 [INFO] main: ============================================================
+2026-03-29 08:25:13,162 [INFO] main: GoAI Autopublisher מתחיל - 2026-03-29 08:25
+2026-03-29 08:25:13,162 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-03-29 08:25:13,880 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-03-29 08:25:15,099 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-03-29 08:25:15,100 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לארגון תמונות' (מקור: fallback)
+2026-03-29 08:25:15,100 [INFO] main: נבחרה מילת מפתח: 'AI לארגון תמונות'
+2026-03-29 08:25:15,100 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-03-29 08:25:17,968 [INFO] modules.wordpress_publisher: נמצאו 7 פוסטים קשורים לקישורים פנימיים
+2026-03-29 08:25:17,969 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-03-29 08:25:18,005 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לארגון תמונות'
+2026-03-29 08:26:54,112 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-03-29 08:26:54,136 [INFO] modules.content_generator: מאמר נוצר: 'AI לארגון תמונות: 6 דרכים שיהפכו את האלבום המשפחתי שלך לסדר מושלם'
+2026-03-29 08:26:54,136 [INFO] main: מאמר נוצר: 'AI לארגון תמונות: 6 דרכים שיהפכו את האלבום המשפחתי שלך לסדר מושלם'
+2026-03-29 08:26:54,136 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-03-29 08:26:56,221 [INFO] modules.wordpress_publisher: קטגוריה: 'כלים ויעילות'
+2026-03-29 08:26:57,362 [INFO] modules.wordpress_publisher: Pexels: query='elderly photo organization seniors', ID=8153886
+2026-03-29 08:26:59,898 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001562
+2026-03-29 08:27:02,887 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לארגון תמונות: 6 דרכים שיהפכו את האלבום המשפחתי שלך לסדר מושלם' (status: publish)
+2026-03-29 08:27:12,454 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לארגון תמונות'
+2026-03-29 08:27:12,455 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001563, קישור: https://www.goai.co.il/ai-for-photo-organization-seniors/
+2026-03-29 08:27:12,457 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-03-29 08:27:12,457 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-for-photo-organization-seniors/
+2026-03-29 08:27:13,065 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-for-photo-organization-seniors/
+2026-03-29 08:27:13,715 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-for-photo-organization-seniors/
+2026-03-29 08:27:14,541 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-03-29 08:27:14,669 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-03-29 08:27:14,670 [INFO] main: ============================================================
+2026-03-29 08:27:14,670 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-03-29 08:27:14,670 [INFO] main: כותרת:    AI לארגון תמונות: 6 דרכים שיהפכו את האלבום המשפחתי שלך לסדר מושלם
+2026-03-29 08:27:14,670 [INFO] main: מילת מפתח: AI לארגון תמונות
+2026-03-29 08:27:14,670 [INFO] main: Post ID:   682820001563
+2026-03-29 08:27:14,670 [INFO] main: Status:    publish
+2026-03-29 08:27:14,670 [INFO] main: קישור:     https://www.goai.co.il/ai-for-photo-organization-seniors/
+2026-03-29 08:27:14,670 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001563&action=edit
+2026-03-29 08:27:14,671 [INFO] main: ============================================================
