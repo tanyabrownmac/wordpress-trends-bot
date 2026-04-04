@@ -378,3 +378,39 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3085 (char 
 2026-04-01 08:44:49,766 [INFO] main: קישור:     https://www.goai.co.il/ai-for-watching-movies-seniors/
 2026-04-01 08:44:49,766 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001567&action=edit
 2026-04-01 08:44:49,766 [INFO] main: ============================================================
+2026-04-04 08:25:24,322 [INFO] main: ============================================================
+2026-04-04 08:25:24,322 [INFO] main: GoAI Autopublisher מתחיל - 2026-04-04 08:25
+2026-04-04 08:25:24,323 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-04-04 08:25:24,966 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-04-04 08:25:26,240 [INFO] modules.keyword_discovery: Google Trends מצא 0 נושאים רלוונטיים
+2026-04-04 08:25:26,241 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'ChatGPT לכסף ופנסיה' (מקור: fallback)
+2026-04-04 08:25:26,241 [INFO] main: נבחרה מילת מפתח: 'ChatGPT לכסף ופנסיה'
+2026-04-04 08:25:26,241 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-04-04 08:25:27,133 [INFO] modules.wordpress_publisher: נמצאו 5 פוסטים קשורים לקישורים פנימיים
+2026-04-04 08:25:27,134 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-04-04 08:25:27,173 [INFO] modules.content_generator: מייצר מאמר עבור: 'ChatGPT לכסף ופנסיה'
+2026-04-04 08:26:52,679 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-04-04 08:26:52,704 [INFO] modules.content_generator: מאמר נוצר: 'ChatGPT לכסף ופנסיה: 7 דרכים שיעזרו לכם לנהל את הכסף בחכמה'
+2026-04-04 08:26:52,704 [INFO] main: מאמר נוצר: 'ChatGPT לכסף ופנסיה: 7 דרכים שיעזרו לכם לנהל את הכסף בחכמה'
+2026-04-04 08:26:52,704 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-04-04 08:26:54,931 [INFO] modules.wordpress_publisher: קטגוריה: 'בינה מלאכותית לגיל השלישי'
+2026-04-04 08:26:57,145 [INFO] modules.wordpress_publisher: Pexels: query='elderly money pension', ID=20193996
+2026-04-04 08:27:02,348 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001579
+2026-04-04 08:27:08,006 [INFO] modules.wordpress_publisher: מעלה פוסט: 'ChatGPT לכסף ופנסיה: 7 דרכים שיעזרו לכם לנהל את הכסף בחכמה' (status: publish)
+2026-04-04 08:27:22,165 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'ChatGPT לכסף ופנסיה'
+2026-04-04 08:27:22,167 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001580, קישור: https://www.goai.co.il/chatgpt-for-money-and-pension/
+2026-04-04 08:27:22,169 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-04-04 08:27:22,169 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/chatgpt-for-money-and-pension/
+2026-04-04 08:27:22,744 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/chatgpt-for-money-and-pension/
+2026-04-04 08:27:23,172 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/chatgpt-for-money-and-pension/
+2026-04-04 08:27:23,920 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-04-04 08:27:24,033 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-04-04 08:27:24,034 [INFO] main: ============================================================
+2026-04-04 08:27:24,034 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-04-04 08:27:24,034 [INFO] main: כותרת:    ChatGPT לכסף ופנסיה: 7 דרכים שיעזרו לכם לנהל את הכסף בחכמה
+2026-04-04 08:27:24,034 [INFO] main: מילת מפתח: ChatGPT לכסף ופנסיה
+2026-04-04 08:27:24,034 [INFO] main: Post ID:   682820001580
+2026-04-04 08:27:24,034 [INFO] main: Status:    publish
+2026-04-04 08:27:24,034 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-for-money-and-pension/
+2026-04-04 08:27:24,034 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001580&action=edit
+2026-04-04 08:27:24,035 [INFO] main: ============================================================
