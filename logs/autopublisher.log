@@ -414,3 +414,39 @@ json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3085 (char 
 2026-04-04 08:27:24,034 [INFO] main: קישור:     https://www.goai.co.il/chatgpt-for-money-and-pension/
 2026-04-04 08:27:24,034 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001580&action=edit
 2026-04-04 08:27:24,035 [INFO] main: ============================================================
+2026-04-07 08:40:46,759 [INFO] main: ============================================================
+2026-04-07 08:40:46,759 [INFO] main: GoAI Autopublisher מתחיל - 2026-04-07 08:40
+2026-04-07 08:40:46,759 [INFO] main: שלב 1: גילוי מילת מפתח...
+2026-04-07 08:40:47,694 [INFO] modules.gsc_analyzer: GSC: נמצאו 48 נושאים מובילים
+2026-04-07 08:40:48,243 [WARNING] modules.keyword_discovery: Google Trends נכשל (The request failed: Google returned a response with code 429) - עובר לרשימת fallback
+2026-04-07 08:40:48,246 [INFO] modules.keyword_discovery: מילת מפתח נבחרה: 'AI לגינה ולטיפוח צמחים' (מקור: fallback)
+2026-04-07 08:40:48,246 [INFO] main: נבחרה מילת מפתח: 'AI לגינה ולטיפוח צמחים'
+2026-04-07 08:40:48,246 [INFO] main: שלב 2: איתור פוסטים קשורים לקישורים פנימיים...
+2026-04-07 08:40:51,537 [INFO] modules.wordpress_publisher: נמצאו 0 פוסטים קשורים לקישורים פנימיים
+2026-04-07 08:40:51,539 [INFO] main: שלב 3: יצירת מאמר עם Claude...
+2026-04-07 08:40:51,576 [INFO] modules.content_generator: מייצר מאמר עבור: 'AI לגינה ולטיפוח צמחים'
+2026-04-07 08:42:10,955 [INFO] httpx: HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-04-07 08:42:10,979 [INFO] modules.content_generator: מאמר נוצר: 'AI לגינה ולטיפוח צמחים: 6 דרכים שיהפכו אתכם לגננים מקצועיים'
+2026-04-07 08:42:10,979 [INFO] main: מאמר נוצר: 'AI לגינה ולטיפוח צמחים: 6 דרכים שיהפכו אתכם לגננים מקצועיים'
+2026-04-07 08:42:10,979 [INFO] main: שלב 4: העלאה ל-WordPress...
+2026-04-07 08:42:13,141 [INFO] modules.wordpress_publisher: קטגוריה: 'פנאי ותחביבים'
+2026-04-07 08:42:13,628 [INFO] modules.wordpress_publisher: Pexels: query='elderly garden plant care', ID=33768859
+2026-04-07 08:42:19,224 [INFO] modules.wordpress_publisher: תמונה ממותגת הועלתה - ID: 682820001626
+2026-04-07 08:42:21,892 [INFO] modules.wordpress_publisher: מעלה פוסט: 'AI לגינה ולטיפוח צמחים: 6 דרכים שיהפכו אתכם לגננים מקצועיים' (status: publish)
+2026-04-07 08:42:28,879 [INFO] modules.wordpress_publisher: RankMath Focus Keyword הוגדר: 'AI לגינה ולטיפוח צמחים'
+2026-04-07 08:42:28,880 [INFO] modules.wordpress_publisher: פוסט הועלה - ID: 682820001627, קישור: https://www.goai.co.il/ai-for-garden-and-plant-care/
+2026-04-07 08:42:28,882 [INFO] main: שלב 6: שליחת הודעות אינדוקס למנועי חיפוש...
+2026-04-07 08:42:28,882 [INFO] modules.indexer: שולח הודעות אינדוקס עבור: https://www.goai.co.il/ai-for-garden-and-plant-care/
+2026-04-07 08:42:29,540 [INFO] modules.indexer: IndexNow OK (api.indexnow.org): https://www.goai.co.il/ai-for-garden-and-plant-care/
+2026-04-07 08:42:30,031 [INFO] modules.indexer: IndexNow OK (www.bing.com): https://www.goai.co.il/ai-for-garden-and-plant-care/
+2026-04-07 08:42:30,643 [WARNING] modules.indexer: IndexNow yandex.com: 422
+2026-04-07 08:42:30,841 [WARNING] modules.indexer: Google sitemap ping: 404
+2026-04-07 08:42:30,842 [INFO] main: ============================================================
+2026-04-07 08:42:30,842 [INFO] main: SUCCESS - הפרסום הצליח!
+2026-04-07 08:42:30,842 [INFO] main: כותרת:    AI לגינה ולטיפוח צמחים: 6 דרכים שיהפכו אתכם לגננים מקצועיים
+2026-04-07 08:42:30,842 [INFO] main: מילת מפתח: AI לגינה ולטיפוח צמחים
+2026-04-07 08:42:30,843 [INFO] main: Post ID:   682820001627
+2026-04-07 08:42:30,843 [INFO] main: Status:    publish
+2026-04-07 08:42:30,843 [INFO] main: קישור:     https://www.goai.co.il/ai-for-garden-and-plant-care/
+2026-04-07 08:42:30,843 [INFO] main: עריכה:     https://goai.co.il/wp-admin/post.php?post=682820001627&action=edit
+2026-04-07 08:42:30,843 [INFO] main: ============================================================
