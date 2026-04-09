@@ -51,21 +51,25 @@ Required Admin API scopes:
 - Each post must have a unique image.
 - No credit/link appended to the post.
 
+### Provider strategy (V1)
+- Default `images.provider = "auto"`
+  - Try Pexels first.
+  - If no good result, fallback to Unsplash.
+- Allow override in Settings to force `pexels` or `unsplash`.
+
 ### MVP image flow
 1) Worker builds a keyword from topic (Hebrew or English, we can translate keywords to English for better results).
-2) Query image provider:
-   - Prefer Pexels API (simple, stable) or Unsplash API.
-   - Store provider, query, image URL, and source id.
-3) Download image locally to a run temp folder.
-4) Upload to Shopify Files.
-5) Attach to article:
-   - Shopify article supports `image` in REST create/update (image src/url). If Shopify rejects external hotlinks, we attach using the Shopify-hosted file URL.
+2) Query provider based on `images.provider`.
+3) Store provider, query, image URL, and source id.
+4) Download image locally to a run temp folder.
+5) Upload to Shopify Files.
+6) Attach to article.
 
 ### API keys
-- We will need either:
-  - `PEXELS_API_KEY` or
+- We will support both:
+  - `PEXELS_API_KEY`
   - `UNSPLASH_ACCESS_KEY`
-Stored locally in `.env` and in Settings DB (encrypted/obfuscated at rest if possible).
+- Keys are editable in Settings UI but stored locally only.
 
 ## 5) Topic selection + cooldown
 ### Inputs
@@ -152,8 +156,11 @@ Keys (suggested):
 - `content.wordCount` (int)
 - `cta.templates` (json)
 - `cta.routingRules` (json)
-- `images.provider` ("pexels"|"unsplash")
-- `images.apiKey` (string - store locally)
+- `internalLinks.count` (int, default 5)
+- `internalLinks.mode` ("off"|"block")
+- `images.provider` ("auto"|"pexels"|"unsplash")
+- `images.pexelsApiKey` (string - local)
+- `images.unsplashAccessKey` (string - local)
 
 #### `topics`
 - `id` INTEGER PK
